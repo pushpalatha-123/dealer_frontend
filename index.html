@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Price Comparison</title>
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    select { margin: 10px 0; padding: 5px; width: 250px; }
+    button { padding: 5px 10px; margin-top: 10px; }
+    h1 { color: #333; }
+    #prices { margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Product Price Comparison</h1>
+
+<label for="products">Select Product:</label><br>
+<select id="products">
+    <option value="">--Select Product--</option>
+</select><br>
+
+<label for="dealers">Select Dealer:</label><br>
+<select id="dealers">
+    <option value="">--Select Dealer--</option>
+    <option value="all">All Dealers</option>
+</select><br>
+
+<div id="prices"></div>
+
+<script>
+// Sample data for Products
+const products = ["Headphones","Laptop","Mouse","Printer"];
+
+// Sample data for Dealers
+const dealers = [
+    {name: "Dealer1", priceList: {"Headphones":100,"Laptop":900,"Mouse":20,"Printer":200}},
+    {name: "Dealer2", priceList: {"Headphones":110,"Laptop":950,"Mouse":25,"Printer":210}},
+    {name: "Dealer3", priceList: {"Headphones":105,"Laptop":920,"Mouse":22,"Printer":205}}
+];
+
+// Populate Products dropdown
+const productDropdown = document.getElementById('products');
+products.forEach(product => {
+    const option = document.createElement('option');
+    option.value = product;
+    option.textContent = product;
+    productDropdown.appendChild(option);
+});
+
+// Populate Dealers dropdown
+const dealerDropdown = document.getElementById('dealers');
+dealers.forEach(dealer => {
+    const option = document.createElement('option');
+    option.value = dealer.name;
+    option.textContent = dealer.name;
+    dealerDropdown.appendChild(option);
+});
+
+// Show prices when selection changes
+function showPrices() {
+    const selectedProduct = productDropdown.value;
+    const selectedDealer = dealerDropdown.value;
+    const pricesDiv = document.getElementById('prices');
+    pricesDiv.innerHTML = "";
+
+    if (!selectedProduct) return;
+
+    if (selectedDealer === "all") {
+        // Show prices of all dealers
+        dealers.forEach(dealer => {
+            const price = dealer.priceList[selectedProduct];
+            const p = document.createElement('p');
+            p.textContent = `${dealer.name}: $${price}`;
+            pricesDiv.appendChild(p);
+        });
+    } else if (selectedDealer) {
+        // Show price for selected dealer
+        const dealer = dealers.find(d => d.name === selectedDealer);
+        const price = dealer.priceList[selectedProduct];
+        const p = document.createElement('p');
+        p.textContent = `${dealer.name}: $${price}`;
+        pricesDiv.appendChild(p);
+    }
+}
+
+// Event listeners
+productDropdown.addEventListener('change', showPrices);
+dealerDropdown.addEventListener('change', showPrices);
+
+</script>
+</body>
+</html>
+
